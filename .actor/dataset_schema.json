@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "FDA 510(k) Clearances & Recalls",
+      "transformation": {
+        "fields": [
+          "dataset",
+          "recordId",
+          "title",
+          "firm",
+          "contact",
+          "category",
+          "status",
+          "date",
+          "detail",
+          "state",
+          "fdaUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "dataset": { "label": "Dataset", "format": "text" },
+          "recordId": { "label": "K# / Recall #", "format": "text" },
+          "title": { "label": "Device / Product", "format": "text" },
+          "firm": { "label": "Applicant / Firm", "format": "text" },
+          "contact": { "label": "Regulatory Contact", "format": "text" },
+          "category": { "label": "Specialty / Class", "format": "text" },
+          "status": { "label": "Decision / Status", "format": "text" },
+          "date": { "label": "Date", "format": "text" },
+          "detail": { "label": "Type / Recall Reason", "format": "text" },
+          "state": { "label": "State", "format": "text" },
+          "fdaUrl": { "label": "FDA Record", "format": "link" }
+        }
+      }
+    }
+  }
+}

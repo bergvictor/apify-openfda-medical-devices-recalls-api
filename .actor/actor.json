@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "openfda-medical-devices-recalls-api",
+  "title": "FDA 510(k) Medical Devices & Drug/Device Recalls API",
+  "description": "Fast zero-proxy OpenFDA API scraper: FDA 510(k) medical device clearances with applicant & regulatory contact names plus live Class I/II/III device, drug & food recall enforcement reports with onlyNew monitoring at $4/1k.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

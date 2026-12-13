@@ -1,0 +1,65 @@
+{
+  "title": "FDA 510(k) Medical Devices & Drug/Device Recalls API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "datasets": {
+      "title": "OpenFDA Datasets",
+      "type": "array",
+      "description": "Which official OpenFDA datasets to query: '510k' (medical device clearances), 'device_recalls', 'drug_recalls', 'food_recalls'.",
+      "editor": "stringList",
+      "prefill": ["510k", "device_recalls"],
+      "default": ["510k", "device_recalls"]
+    },
+    "query": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Optional keyword matching device name, applicant, recalling firm, product description, or reason for recall (e.g. 'cardiac', 'imaging', 'insulin', 'sterile').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "classification": {
+      "title": "Recall Severity Class (Recalls Only)",
+      "type": "string",
+      "description": "Optional recall class filter: 'Class I' (most severe), 'Class II', or 'Class III'. Leave blank for all classes.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "status": {
+      "title": "Recall Status (Recalls Only)",
+      "type": "string",
+      "description": "Optional recall status filter: 'Ongoing', 'Completed', 'Terminated', or 'Pending'. Leave blank for all.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "state": {
+      "title": "US State Filter (Optional)",
+      "type": "string",
+      "description": "Optional 2-letter US state code (e.g. 'CA', 'MA', 'MN', 'NJ').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "onlyNew": {
+      "title": "Only Return New Records (Delta Monitor)",
+      "type": "boolean",
+      "description": "Persist seen FDA K-numbers and Recall numbers in a named Apify Key-Value Store so daily compliance monitors only emit and charge for newly published clearances and recalls.",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist seen FDA record IDs when onlyNew is enabled.",
+      "editor": "textfield",
+      "default": "openfda-seen"
+    },
+    "maxResultsPerDataset": {
+      "title": "Max Records Per Dataset",
+      "type": "integer",
+      "description": "Maximum records to return per selected dataset (1 to 500).",
+      "minimum": 1,
+      "maximum": 500,
+      "prefill": 15,
+      "default": 25
+    }
+  }
+}
