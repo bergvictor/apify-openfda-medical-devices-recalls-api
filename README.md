@@ -33,7 +33,7 @@ Try a free live browser lookup (no signup) at **[vimplement-tools.pages.dev/fda-
 https://mcp.apify.com/?actors=vimplement/openfda-medical-devices-recalls-api
 ```
 
-Grab ready-to-import **n8n FDA recall/510(k) alert workflows & 14-Actor MCP configs** in [vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit).
+Grab **[15 Free n8n Workflows](https://github.com/bergvictor/vimplement-mcp-toolkit)** & Claude/Cursor MCP configs for all **[16+ Zero-Proxy Apify APIs](https://apify.com/vimplement)**, or try all **[14 Free Live Browser Tools](https://vimplement-tools.pages.dev)**.
 
 ---
 
@@ -43,3 +43,5 @@ Grab ready-to-import **n8n FDA recall/510(k) alert workflows & 14-Actor MCP conf
 - **[SAM.gov US Federal Contracts API](https://apify.com/vimplement/sam-gov-federal-contracts-api)** (`$5/1k`) — Active RFPs & direct `.gov`/`.mil` officer emails
 - **[Kalshi & Polymarket Odds API](https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api)** (`$4/1k`) — Live YES/NO %, spreads & 24h volume
 - **[PDF & Document to Markdown](https://apify.com/vimplement/document-to-markdown)** (`$4/1k`) — OCR, tables & RAG chunks
+
+> **Need a custom Slack/HubSpot/Clay daily alert pipeline?** Book a $299 flat 48h setup: https://www.vimplement.com/en/book?need=weekly-workflow&service=aiAutomation
