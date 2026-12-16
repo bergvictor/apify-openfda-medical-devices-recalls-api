@@ -1,5 +1,8 @@
 # FDA 510(k) Medical Devices & Drug/Device Recalls API
 
+[![Watch 45s Live Demo on YouTube](https://img.youtube.com/vi/zCCJtfLNIaQ/maxresdefault.jpg)](https://youtu.be/zCCJtfLNIaQ)
+> **Watch the live walkthrough:** [OpenFDA 510(k) Medical Devices & Class I-III Recalls API ($4/1k | n8n + MCP Demo)](https://youtu.be/zCCJtfLNIaQ)
+
 Fast, zero-proxy **OpenFDA 510(k) clearance & FDA Recall Enforcement scraper** covering all 4 official FDA endpoints (`510k` medical device clearances + `device_recalls`, `drug_recalls`, `food_recalls`) in one unified schema at **`$4 / 1,000` records**.
 
 Try a free live browser lookup (no signup) at **[vimplement-tools.pages.dev/fda-device-lookup/](https://vimplement-tools.pages.dev/fda-device-lookup/)**, then automate daily compliance, MedTech BD & legal monitoring here.
