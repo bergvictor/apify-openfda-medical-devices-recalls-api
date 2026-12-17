@@ -3,9 +3,44 @@
 [![Watch 45s Live Demo on YouTube](https://img.youtube.com/vi/zCCJtfLNIaQ/maxresdefault.jpg)](https://youtu.be/zCCJtfLNIaQ)
 > **Watch the live walkthrough:** [OpenFDA 510(k) Medical Devices & Class I-III Recalls API ($4/1k | n8n + MCP Demo)](https://youtu.be/zCCJtfLNIaQ)
 
-Fast, zero-proxy **OpenFDA 510(k) clearance & FDA Recall Enforcement scraper** covering all 4 official FDA endpoints (`510k` medical device clearances + `device_recalls`, `drug_recalls`, `food_recalls`) in one unified schema at **`$4 / 1,000` records**.
+Fast, zero-proxy **OpenFDA 510(k) clearance & FDA Recall Enforcement scraper** covering all 4 official FDA endpoints (`510k` medical device clearances + `device_recalls`, `drug_recalls`, `food_recalls`) in one unified schema at **`$4 / 1,000` records** (`$0.004/record`, `$0/mo` minimum).
 
-Try a free live browser lookup (no signup) at **[vimplement-tools.pages.dev/fda-device-lookup/](https://vimplement-tools.pages.dev/fda-device-lookup/)**, then automate daily compliance, MedTech BD & legal monitoring here.
+> **Try free & compare before you automate:**
+> - **Free Live Browser Checker (zero signup):** [Free FDA 510(k) & Recalls Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
+> - **BOFU Comparison & Guide:** [Pharma, Biotech & FDA API Suite (510(k) + Drug Shortages + ClinicalTrials)](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/) · [Claude Code MCP Data APIs Guide](https://vimplement-tools.pages.dev/guides/claude-code-mcp-data-apis/)
+> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Pipeline Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/)
+
+## Why Use This API vs `$500–$2,000/mo` MedTech RA/QA & Recall Databases
+
+| Feature | This Actor (`vimplement`) | MedTech RA/QA & Recall Databases | DIY OpenFDA Scripts |
+| --- | --- | --- | --- |
+| **Pricing** | **`$4 / 1,000` records** (`$0.004/rec`, `$0/mo`) | `$500–$2,000/mo` seat or annual license | Engineering & hosting time |
+| **Data Sources** | **All 4 official OpenFDA streams in one run** | Separate clearance & recall modules | 4 endpoints with differing schemas |
+| **Proxies / API Keys** | **None required** | Enterprise login / gated API tier | Query syntax, paging & 404 handling |
+| **Contacts & Severity** | **510(k) regulatory contacts + Class I/II/III filters** | Web portal / manual CSV exports | Custom field normalization |
+| **Delta Deduplication (`onlyNew`)** | **Built-in KV store (`openfda-seen`, dupes free)** | Email digests only | DIY state database |
+| **MCP + n8n Native** | **Yes** (Official MCP Registry + MIT n8n workflows) | No native MCP | Custom HTTP glue |
+
+## 10-Second Claude Code / Cursor MCP Setup
+
+Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or generate multi-Actor configs at **[vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/)**):
+
+```json
+{
+  "mcpServers": {
+    "openfda-devices-recalls": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?actors=vimplement/openfda-medical-devices-recalls-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+- **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~openfda-medical-devices-recalls-api/run-sync-get-dataset-items`
+- **Done-For-You 48h MedTech Pipeline (`$299` flat):** [Get daily 510(k) & Class I recall alerts wired into Slack, HubSpot, Teams, or n8n](https://vimplement-tools.pages.dev/dfy-setup/) — `$0` retainer.
 
 ## What This Actor Extracts
 
@@ -30,25 +65,19 @@ Try a free live browser lookup (no signup) at **[vimplement-tools.pages.dev/fda-
 }
 ```
 
-## Use with MCP (Claude Desktop, Cursor, Windsurf) & n8n
-
-```text
-https://mcp.apify.com/?actors=vimplement/openfda-medical-devices-recalls-api
-```
-
 ## Official Global MCP Registry & Interactive Setup Hubs
 
-Connect this Actor alongside all **22 Zero-Proxy Apify APIs** in seconds:
+Connect this Actor alongside all **22 Live APIs** in seconds:
 
-- **Official Global MCP Registry:** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
-- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Cursor, VS Code, Windsurf, and n8n.
-- **21 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
-- **20 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — zero-signup live checkers including our [FDA 510(k) & Recalls Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/).
+- **Official Global MCP Registry (`v1.22.0`):** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
+- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and n8n.
+- **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — zero-signup live checkers including our [FDA 510(k) & Recalls Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/).
 - **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom MedTech / FDA / Slack / HubSpot / n8n setup](https://vimplement-tools.pages.dev/dfy-setup/) — live in 48 hours, fixed price, no retainers.
 
 ---
 
-### More Fast Zero-Proxy APIs by Victor (`vimplement` — 22 Total)
+### More Fast Zero-Proxy APIs by Victor (`vimplement` — 22 Live APIs)
 - **[OpenFDA Drug Shortages & NDC Approvals API](https://apify.com/vimplement/openfda-drug-shortages-ndc-approvals-api)** (`$5/1k`) — Live FDA drug shortages & Drugs@FDA approvals
 - **[ClinicalTrials.gov Studies & PI Contacts API](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api)** (`$4/1k`) — Recruiting trials, biotech sponsors & direct emails
 - **[US Federal Register Rules & Executive Orders API](https://apify.com/vimplement/federal-register-rules-executive-orders-api)** (`$5/1k`) — FDA/federal final rules & comment deadlines
